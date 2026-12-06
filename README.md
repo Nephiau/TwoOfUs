@@ -78,9 +78,16 @@ console.
 
 ## Deploy
 
-`vite.config.js` uses `base: "./"`, so `dist/` works from a GitHub Pages subpath
-unchanged. Set the two `VITE_CLOUDINARY_*` values as build env vars (they are
-public by design — they are compiled into the bundle).
+The site is a GitHub Pages **project** site, so it lives at
+`https://nephiau.github.io/TwoOfUs/` — the path is **case-sensitive**, and the
+lowercase `/twoofus/` returns GitHub's 404 page. Every `/assets/*.js` request
+then comes back as `text/html`, which the browser reports as
+*"disallowed MIME type"*. Use the exact URL.
+
+`vite.config.js` reads the base from `VITE_BASE`, and the deploy workflow sets it
+from the repository name (`/${{ github.event.repository.name }}/`) so the bundle
+can never drift from the Pages path. Set the two `VITE_CLOUDINARY_*` values as
+build env vars (public by design — they are compiled into the bundle).
 
 ## Layout
 

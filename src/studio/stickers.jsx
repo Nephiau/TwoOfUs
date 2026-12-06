@@ -850,8 +850,18 @@ export function StickerNode({
       offsetX={size / 2}
       offsetY={size / 2}
       draggable
-      onDragStart={() => {
+      onDragStart={(event) => {
         movedRef.current = false;
+        // The board allows vertical page panning so the studio can be scrolled
+        // from the photo. Once a drag actually starts on a sticker, take the
+        // gesture away from the browser for its duration.
+        try {
+          const stage = event.target.getStage();
+          const container = stage && stage.container();
+          if (container) container.style.touchAction = "none";
+        } catch {
+          /* no stage (SSR/tests) — nothing to lock */
+        }
         if (onSelect) onSelect(sticker.uid);
       }}
       onDragMove={(event) => {
@@ -862,6 +872,13 @@ export function StickerNode({
       }}
       onDragEnd={(event) => {
         const node = event.target;
+        try {
+          const stage = node.getStage();
+          const container = stage && stage.container();
+          if (container) container.style.touchAction = "pan-y";
+        } catch {
+          /* no stage (SSR/tests) — nothing to restore */
+        }
         if (movedRef.current) {
           if (onMove) onMove(sticker.uid, node.x(), node.y());
         } else {

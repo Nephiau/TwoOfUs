@@ -33,6 +33,10 @@ jobs:
       - name: Build Vite app
         run: npm run build
         env:
+          # Pages paths are case-sensitive: derive the base from the repo name so
+          # the bundle can never point at /twoofus/ when the site lives at
+          # /TwoOfUs/.
+          VITE_BASE: /${{ github.event.repository.name }}/
           VITE_CLOUDINARY_CLOUD_NAME: ${{ secrets.VITE_CLOUDINARY_CLOUD_NAME }}
           VITE_CLOUDINARY_UPLOAD_PRESET: ${{ secrets.VITE_CLOUDINARY_UPLOAD_PRESET }}
 

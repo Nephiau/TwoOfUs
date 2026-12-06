@@ -285,8 +285,10 @@ const Board = forwardRef(function Board(
           // Kraft backing sits behind the transparent punch-holes so they read
           // as real cut-outs; it belongs to the board, not to the column.
           backgroundColor: "#CBBE9F",
-          // Touch drags must not be stolen by the browser as page scrolls.
-          touchAction: "none",
+          // Let the page scroll vertically when the finger starts on the board.
+          // A drag that begins on a sticker switches this to "none" (see
+          // StickerNode.onDragStart) so the sticker wins that gesture.
+          touchAction: "pan-y",
         }}
       >
         {/* Scale lives in Konva, not in a CSS transform: the stage is already
@@ -298,7 +300,7 @@ const Board = forwardRef(function Board(
           height={board.boardH * scale}
           scaleX={scale}
           scaleY={scale}
-          style={{ touchAction: "none" }}
+          style={{ touchAction: "pan-y" }}
           ref={stageRef}
         >
           {/* 1 — background + punched holes */}

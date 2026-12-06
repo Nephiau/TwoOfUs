@@ -187,6 +187,7 @@ Mobile-first, one column, 16px page gutters, 8px rhythm stepping to 12/16/24/32.
 - Content caps at **1024px** (`max-w-5xl`); the setup screen splits into a 400px poster column plus a form column, sticky on desktop.
 - Capture is a two-column composition at `lg`: a vertically centred viewfinder column and a **360px control rail** (stepper, cue, filters, ghost, thumbnails, shutter). It fits a 1440×900 viewport with no vertical scroll.
 - Studio and export fit the artefact to the viewport: the board column is capped by available height, never by a fixed pixel width.
+- The studio board lets the page scroll through it: the Konva stage uses `touch-action: pan-y`, and only a gesture that starts on a sticker takes `none` for its duration. Scrolling the page must never require aiming at the margins.
 - The bottom action bar is **fixed** on phones (with `safe-area-inset-bottom` padding and matching content padding) because a sticky last child is unreliable once the flex column overflows; on desktop it is a static grid row in the rail.
 - Boards are fixed design spaces, not responsive: **900×1590** (strip) and **900×772** (split), exported at exactly 1800px wide.
 

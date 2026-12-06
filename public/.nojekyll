@@ -1,0 +1,3 @@
+# GitHub Pages: stop Jekyll from ever processing the published files.
+# (The Actions artifact deploy does not run Jekyll, but a branch-based deploy
+# would, and Jekyll silently drops paths beginning with an underscore.)
