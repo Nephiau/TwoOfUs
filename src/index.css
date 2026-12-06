@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+/* Self-hosted fonts — loaded before the first canvas paint (see Splash.jsx).
+   Latin subsets only; the app's copy is English.
+
+   Three voices, each with one job:
+   - Bricolage Grotesque  → display: the poster voice
+   - Work Sans      → body: everything read at length
+   - DM Mono              → stamps, counters, dates, codes */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: block;
+  src: url("./assets/fonts/bricolage-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Work Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url("./assets/fonts/work-sans-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("./assets/fonts/dm-mono-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url("./assets/fonts/dm-mono-500-latin.woff2") format("woff2");
+}
+
+@theme {
+  --color-cream: #fffdf5;
+  --color-ink: #1e1e1e;
+  --color-butter: #ffe66d;
+  --color-pink: #ff8fab;
+  --color-sky: #8ecae6;
+  --color-mint: #b8f2e6;
+  --color-red: #ef476f;
+  --color-blue: #118ab2;
+  --color-navy: #141b41;
+
+  --font-display: "Bricolage Grotesque", ui-rounded, system-ui, sans-serif;
+  --font-body: "Work Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+
+  /* Type scale: body copy sits at 15–16px so the reading face has room, and the
+     small steps stay legible next to DM Mono stamps. */
+  --text-xs: 0.78125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Printed-object motion. Each screen gets ONE authored moment:
+   `anim-pop`   — the hero poster lands on the page (Landing, Export)
+   `anim-press` — a stamp is pushed onto the paper (Invite, ErrorCard, ViewStrip)
+   `anim-drop`  — a taped note drops in from above (WebView banner)
+   `anim-rule`  — a rule is drawn left to right (Hydrate, Uploading)
+   The global reduced-motion rule below collapses these to their end state.
+   -------------------------------------------------------------------------- */
+@keyframes tof-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.965);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tof-press {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--stamp-rot, -3deg)) scale(1.45);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(var(--stamp-rot, -3deg)) scale(1);
+  }
+}
+
+@keyframes tof-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tof-rule {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-butter);
+    color: var(--color-ink);
+  }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Viewfinder: height-capped on phones, fills the column on desktop.
+     --frame-ar is the slot aspect (w/h) set inline by the capture screen. */
+  .camera-frame {
+    width: min(100%, calc(42dvh * var(--frame-ar, 1.333)));
+  }
+  @media (min-width: 1024px) {
+    .camera-frame {
+      width: min(100%, calc(62dvh * var(--frame-ar, 1.333)));
+    }
+  }
+  /* Studio board: on desktop the whole strip has to fit the viewport height,
+     so the column is capped by (available height × board aspect). */
+  @media (min-width: 1024px) {
+    .studio-board {
+      max-width: min(560px, calc((100dvh - 210px) * var(--board-ar, 0.566)));
+    }
+  }
+
+  /* ---------------------------------------------------- printed furniture */
+
+  /* Diagonal hatch band. Use as a 3–8px divider: `.hatch h-1.5 text-ink/40`. */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      currentColor 0 1.5px,
+      transparent 1.5px 6px
+    );
+  }
+
+  /* Masking tape. Colour comes from the background utility on the same node. */
+  .tape {
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgb(30 30 30 / 0.16) 0 1px,
+      transparent 1px 7px
+    );
+    box-shadow: 0 1px 0 rgb(30 30 30 / 0.14);
+    border-inline: 2px dashed rgb(30 30 30 / 0.22);
+    opacity: 0.92;
+  }
+
+  /* A punched paper edge — the column of holes down a ticket or docket spine.
+     Colour comes from `currentColor`, so `.punch-edge text-ink/35` is enough. */
+  .punch-edge {
+    background-image: radial-gradient(
+      circle at 50% 50%,
+      currentColor 0 2px,
+      transparent 2.4px
+    );
+    background-size: 100% 12px;
+    background-repeat: repeat-y;
+  }
+
+  /* ------------------------------------------------------------ motion */
+  .anim-pop {
+    animation: tof-pop 460ms cubic-bezier(0.2, 0.9, 0.25, 1.05) both;
+  }
+  .anim-press {
+    animation: tof-press 520ms cubic-bezier(0.2, 1.1, 0.3, 1) both;
+  }
+  .anim-drop {
+    animation: tof-drop 320ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+  .anim-rule {
+    transform-origin: left center;
+    animation: tof-rule 620ms cubic-bezier(0.3, 0.8, 0.3, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

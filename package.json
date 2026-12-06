@@ -1,0 +1,28 @@
+{
+  "name": "twoofus",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:payload": "node scripts/test-payload.mjs"
+  },
+  "dependencies": {
+    "browser-image-compression": "^2.0.2",
+    "canvas-confetti": "^1.9.4",
+    "konva": "^10.13.0",
+    "lz-string": "^1.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-konva": "^19.3.2",
+    "react-webcam": "^7.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1"
+  }
+}

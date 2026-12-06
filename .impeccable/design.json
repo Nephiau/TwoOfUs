@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T11:45:00+07:00",
+  "title": "Design System: TwoOfUs",
+  "extensions": {
+    "colorMeta": {
+      "press-ink": {
+        "role": "primary",
+        "displayName": "Press Ink",
+        "canonical": "#1E1E1E",
+        "tonalRamp": ["#0A0A0A", "#1E1E1E", "#333333", "#4D4D4D", "#6B6B6B", "#8C8C8C", "#B3B3B3", "#E0E0E0"]
+      },
+      "booth-paper": {
+        "role": "neutral",
+        "displayName": "Booth Paper",
+        "canonical": "#FFFDF5",
+        "tonalRamp": ["#4A463C", "#736E60", "#9C9584", "#C2BBA8", "#DDD6C4", "#EDE7D8", "#F6F2E7", "#FFFDF5"]
+      },
+      "flash-butter": {
+        "role": "secondary",
+        "displayName": "Flash Butter",
+        "canonical": "#FFE66D",
+        "tonalRamp": ["#4D3D00", "#806600", "#B39300", "#E6C21A", "#FFD633", "#FFE066", "#FFEE99", "#FFF8CC"]
+      },
+      "bubblegum": {
+        "role": "tertiary",
+        "displayName": "Bubblegum",
+        "canonical": "#FF8FAB",
+        "tonalRamp": ["#5A1628", "#8C233F", "#BF3057", "#E64D75", "#FF7396", "#FF8FAB", "#FFB8C9", "#FFDDE5"]
+      },
+      "daylight-sky": {
+        "role": "tertiary",
+        "displayName": "Daylight Sky",
+        "canonical": "#8ECAE6",
+        "tonalRamp": ["#173540", "#255364", "#357186", "#4A92AB", "#6BB2CC", "#8ECAE6", "#B8DDF0", "#DDEEF7"]
+      },
+      "mint-gel": {
+        "role": "tertiary",
+        "displayName": "Mint Gel",
+        "canonical": "#B8F2E6",
+        "tonalRamp": ["#14403A", "#22655B", "#328C7E", "#4AB3A3", "#7DD3C6", "#B8F2E6", "#D3F7F0", "#EAFBF7"]
+      },
+      "shutter-red": {
+        "role": "tertiary",
+        "displayName": "Shutter Red",
+        "canonical": "#EF476F",
+        "tonalRamp": ["#4A0A1C", "#74122D", "#9E1B40", "#C92D57", "#E63F6A", "#EF476F", "#F57C9A", "#FBC3D1"]
+      },
+      "postmark-blue": {
+        "role": "tertiary",
+        "displayName": "Postmark Blue",
+        "canonical": "#118AB2",
+        "tonalRamp": ["#03303F", "#084F66", "#0C6E8D", "#108FB8", "#17A9D6", "#3CBEE6", "#8AD8F0", "#D6F1FA"]
+      },
+      "midnight-stock": {
+        "role": "tertiary",
+        "displayName": "Midnight Stock",
+        "canonical": "#141B41",
+        "tonalRamp": ["#05060F", "#0A0D20", "#101631", "#141B41", "#232C5E", "#3A4680", "#6E79AD", "#C9CEE6"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Wordmark and screen titles; 3rem on desktop, 1.625rem on phones." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings inside a screen." },
+      "title": { "displayName": "Title", "purpose": "Panel and card headings." },
+      "body": { "displayName": "Body", "purpose": "Copy and hints, ~60-70ch measure." },
+      "body": { "displayName": "Body", "purpose": "All prose and hints at 15px; Work Sans only." }, "small": { "displayName": "Small", "purpose": "Secondary copy and artefact captions at 12.5px." }, "label": { "displayName": "Stamp Label", "purpose": "Counters, dates, codes and micro-labels; DM Mono only." }
+    },
+    "shadows": [
+      { "name": "press-offset", "value": "3px 3px 0 #1E1E1E", "purpose": "Buttons, selected chips, primary panels, the poster." },
+      { "name": "deep-offset", "value": "6px 6px 0 #1E1E1E", "purpose": "Camera frame and full-bleed hero cards only." },
+      { "name": "tiny-offset", "value": "2px 2px 0 #1E1E1E", "purpose": "Small chips, stamps, secondary buttons." },
+      { "name": "inset-field", "value": "inset 0 -3px 0 rgba(30,30,30,0.08)", "purpose": "Input rest state, reads as a printed field." }
+    ],
+    "motion": [
+      { "name": "press", "value": "transform 100ms ease-out, box-shadow 100ms ease-out", "purpose": "The 2px press on every clickable." },
+      { "name": "state", "value": "background-color 150ms ease-out", "purpose": "Chip and filter selection." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The 'do this next' action: butter fill, ink line, hard offset that disappears on press.",
+      "html": "<button class=\"ds-btn-primary\">Start the photobooth</button>",
+      "css": ".ds-btn-primary { background: var(--color-butter, #FFE66D); color: var(--color-ink, #1E1E1E); font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 16px; font-weight: 700; line-height: 1; padding: 14px 22px; border: 2px solid var(--color-ink, #1E1E1E); border-radius: 12px; box-shadow: 3px 3px 0 var(--color-ink, #1E1E1E); transition: transform 100ms ease-out, box-shadow 100ms ease-out; cursor: pointer; } .ds-btn-primary:hover { background: #FFEF9E; } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-ink, #1E1E1E); outline-offset: 2px; } .ds-btn-primary:active { transform: translate(2px, 2px); box-shadow: none; } .ds-btn-primary:disabled { opacity: 0.55; box-shadow: none; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Paper-coloured action that sits beside a primary without competing.",
+      "html": "<button class=\"ds-btn-secondary\">Use last invite</button>",
+      "css": ".ds-btn-secondary { background: var(--color-cream, #FFFDF5); color: var(--color-ink, #1E1E1E); font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 14px; font-weight: 600; line-height: 1; padding: 11px 16px; border: 2px solid var(--color-ink, #1E1E1E); border-radius: 10px; box-shadow: 3px 3px 0 var(--color-ink, #1E1E1E); transition: background-color 120ms ease-out, transform 100ms ease-out, box-shadow 100ms ease-out; cursor: pointer; } .ds-btn-secondary:hover { background: #FFF6D0; } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-ink, #1E1E1E); outline-offset: 2px; } .ds-btn-secondary:active { transform: translate(2px, 2px); box-shadow: none; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Pill-shaped choice; selected inverts to ink, unselected stays paper.",
+      "html": "<div class=\"ds-chip-row\"><button class=\"ds-chip ds-chip--on\">Natural</button><button class=\"ds-chip\">Warm Film</button></div>",
+      "css": ".ds-chip-row { display: flex; gap: 8px; flex-wrap: wrap; } .ds-chip { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 13px; font-weight: 600; line-height: 1; padding: 10px 15px; border: 2px solid var(--color-ink, #1E1E1E); border-radius: 999px; background: var(--color-cream, #FFFDF5); color: rgba(30,30,30,0.7); cursor: pointer; transition: background-color 150ms ease-out; } .ds-chip:hover { background: rgba(255,230,109,0.5); } .ds-chip--on { background: var(--color-ink, #1E1E1E); color: var(--color-cream, #FFFDF5); } .ds-chip:active { transform: translateY(1px); } .ds-chip:focus-visible { outline: 2px solid var(--color-ink, #1E1E1E); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Printed form field: ink frame, paper fill, inset bottom rule, shadow on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Name <em>*</em></span><input class=\"ds-input\" placeholder=\"Nep\" /></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; width: 100%; } .ds-field-label { font-family: 'Work Sans', system-ui, sans-serif; font-size: 13px; font-weight: 600; color: rgba(30,30,30,0.75); } .ds-field-label em { color: var(--color-red, #EF476F); font-style: normal; } .ds-input { font-family: 'Work Sans', system-ui, sans-serif; font-size: 16px; font-weight: 500; color: var(--color-ink, #1E1E1E); padding: 10px 12px; background: var(--color-cream, #FFFDF5); border: 2px solid var(--color-ink, #1E1E1E); border-radius: 10px; box-shadow: inset 0 -3px 0 rgba(30,30,30,0.08); transition: box-shadow 120ms ease-out, background-color 120ms ease-out; } .ds-input::placeholder { color: rgba(30,30,30,0.6); } .ds-input:hover { background: rgba(255,230,109,0.2); } .ds-input:focus-visible { outline: none; background: var(--color-cream, #FFFDF5); box-shadow: 3px 3px 0 var(--color-ink, #1E1E1E); }"
+    },
+    {
+      "name": "Paper Panel",
+      "kind": "card",
+      "refersTo": "panel-paper",
+      "description": "Flat sheet for grouped content. Border, no shadow — the opposite of a control.",
+      "html": "<section class=\"ds-panel\"><h3 class=\"ds-panel-title\">Who's in the booth?</h3><p class=\"ds-panel-body\">Names, layout and a pose pack.</p></section>",
+      "css": ".ds-panel { background: var(--color-cream, #FFFDF5); border: 2px solid var(--color-ink, #1E1E1E); border-radius: 18px; padding: 16px; } .ds-panel-title { margin: 0 0 6px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink, #1E1E1E); } .ds-panel-body { margin: 0; font-family: 'Work Sans', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: rgba(30,30,30,0.75); }"
+    },
+    {
+      "name": "Taped Poster",
+      "kind": "custom",
+      "description": "Butter hero sheet with a strip of tape and a deep offset shadow; one per screen at most.",
+      "html": "<header class=\"ds-poster\"><span class=\"ds-tape\"></span><p class=\"ds-poster-word\">TwoOfUs</p><p class=\"ds-poster-copy\">Four shots each, one strip, zero shared rooms.</p></header>",
+      "css": ".ds-poster { position: relative; background: var(--color-butter, #FFE66D); border: 2px solid var(--color-ink, #1E1E1E); border-radius: 16px; padding: 28px; box-shadow: 6px 6px 0 var(--color-ink, #1E1E1E); } .ds-tape { position: absolute; left: -8px; top: -10px; width: 64px; height: 20px; transform: rotate(-8deg); background: repeating-linear-gradient(90deg, rgba(255,230,109,0.9) 0 4px, rgba(255,244,190,0.9) 4px 8px); border: 1px solid rgba(30,30,30,0.12); } .ds-poster-word { margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 48px; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; color: var(--color-ink, #1E1E1E); } .ds-poster-copy { margin: 8px 0 0; max-width: 34ch; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 15px; line-height: 1.45; color: rgba(30,30,30,0.8); }"
+    },
+    {
+      "name": "Film Slot",
+      "kind": "custom",
+      "description": "One of eight photo frames: ink border, hard clip, mono frame number; dashed when empty.",
+      "html": "<div class=\"ds-slot-row\"><div class=\"ds-slot ds-slot--filled\"><span class=\"ds-slot-no\">01</span></div><div class=\"ds-slot\"><span class=\"ds-slot-no\">02</span></div></div>",
+      "css": ".ds-slot-row { display: flex; gap: 10px; } .ds-slot { position: relative; width: 96px; aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--color-cream, #FFFDF5); border: 3px dashed rgba(30,30,30,0.3); border-radius: 12px; } .ds-slot--filled { border-style: solid; border-color: var(--color-ink, #1E1E1E); background: var(--color-sky, #8ECAE6); } .ds-slot-no { position: absolute; left: 8px; bottom: 6px; font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; color: var(--color-ink, #1E1E1E); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Paper Photobooth",
+    "overview": "TwoOfUs is built to look like the booth's output, not like software: sheets of cream paper with ink frames, strips taped down, numbers stamped in a mono face, and colour coming from gels and flash rather than from UI chrome. Density is low - one focal object per screen, generous margins, and controls that sit beside the focal object rather than above it. The confirmed voice is tactile and playful: corners are rounded but never soft enough to lose the ink line, shadows are hard offsets that read as printed registration, and every interactive thing physically moves when pressed. The incumbent implementation carries 3px ink outlines and 4-8px hard offset shadows; the confirmed direction of travel is lighter and softer - new or revised components should move to 2px outlines and a half-step softer radius, never heavier.",
+    "keyCharacteristics": [
+      "Cream paper ground (#FFFDF5) with press-ink lines (#1E1E1E).",
+      "Two type voices only: Bricolage Grotesque for everything read, DM Mono for stamps, numbers and data.",
+      "Hard offset shadows as registration marks, never ambient blur.",
+      "Bright gel colours used as fills at small area - never as text on cream.",
+      "Interactive elements translate 2px and drop their shadow when pressed."
+    ],
+    "rules": [
+      { "name": "The Ink-First Rule", "body": "A surface is either bounded by a 3px ink line or it is not a surface at all. There is no borderless card in this system.", "section": "colors" },
+      { "name": "The Accent-Budget Rule", "body": "Bright tokens are fills only, covering under ~20% of any screen. A bright colour never sets text on cream - contrast is ~1.1:1 and reads as a bug.", "section": "colors" },
+      { "name": "The Ink-Text Rule", "body": "Secondary text is press-ink at 45-75% opacity, never grey and never a tinted neutral.", "section": "colors" },
+      { "name": "The Three-Voice Rule", "body": "A family never does another family's job: Bricolage Grotesque is never set below 18px, Work Sans never appears in a display size, DM Mono never sets a sentence.", "section": "typography" },
+      { "name": "The Stamp Rule", "body": "DM Mono is for numbers, dates, codes, counters and micro-labels. It is never used for sentences.", "section": "typography" },
+      { "name": "The Paper-vs-Control Rule", "body": "If you can press it, it casts a hard shadow; if you read it, it lies flat with a border. Never both.", "section": "elevation" },
+      { "name": "The No-Blur Rule", "body": "blur and spread stay at zero. A soft shadow breaks the printed-object illusion.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do bound every framed surface with a 3px ink border and pair liftable things with a hard offset shadow.",
+      "Do use the press behaviour (translate 2px, shadow off) on anything clickable.",
+      "Do keep one focal object per screen and put controls beside it, not stacked above it.",
+      "Do use DM Mono for anything numeric, stamped, or machine-generated.",
+      "Do keep the artefact's geometry fixed (900x1590 / 900x772; 1800px export) and fit the viewport to it.",
+      "Do move new or revised components toward the confirmed lighter direction: 2px outlines, half-step softer radius, lighter weights."
+    ],
+    "donts": [
+      "Don't soften shadows - no blur, no spread, no ambient elevation anywhere.",
+      "Don't put bright tokens behind text; cream-on-butter and cream-on-pink are unreadable.",
+      "Don't add a third typeface or set body copy in DM Mono.",
+      "Don't introduce grey neutrals; mute ink with opacity instead.",
+      "Don't nest cards, or give a paper panel a shadow just to make it feel important.",
+      "Don't exceed 3px outlines or 8px offsets - heavier than the incumbent breaks the print illusion."
+    ]
+  }
+}
