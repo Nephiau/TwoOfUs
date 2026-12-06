@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // base "./" keeps the build working from a GitHub Pages subpath.
 export default defineConfig({
-  base: "/twoofus/",
+  base: "/TwoOfUs/",
   plugins: [react(), tailwindcss()],
   build: { target: "es2020", chunkSizeWarningLimit: 900 },
 });
