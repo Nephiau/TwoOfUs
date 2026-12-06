@@ -17,9 +17,9 @@ canvas-confetti. No server, no database, no auth.
 ## Quick start
 
 ```bash
-pnpm install
+npm install
 cp .env.example .env      # then fill both values
-pnpm dev                  # https://localhost:5173 — camera needs a secure context
+npm run dev              # https://localhost:5173 — camera needs a secure context
 ```
 
 `localhost` counts as a secure context; a plain `http://` LAN IP does not
@@ -71,10 +71,10 @@ console.
 
 | Command | What it does |
 |---|---|
-| `pnpm dev` | Vite dev server |
-| `pnpm build` | production build into `dist/` |
-| `pnpm preview` | serve the build |
-| `pnpm test:payload` | round-trip + validation tests for the link codec |
+| `npm run dev` | Vite dev server |
+| `npm run build` | production build into `dist/` |
+| `npm run preview` | serve the build |
+| `npm run test:payload` | round-trip + validation tests for the link codec |
 
 ## Deploy
 

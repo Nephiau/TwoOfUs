@@ -68,7 +68,7 @@ viewer (?r=) → render strip full-screen → download | save | "make your own"
 
 ## 3. Stack — pinned and verified
 
-Verified against the npm registry on 2026-12-04. Local: Node **v24.14.0** (satisfies Vite 8's `^20.19 || >=22.12`), npm 11.4.2, pnpm available.
+Verified against the npm registry on 2026-12-04. Local: Node **v24.14.0** (satisfies Vite 8's `^20.19 || >=22.12`), npm 11.4.2. The repo is npm-managed (`package-lock.json`).
 
 ```jsonc
 {
